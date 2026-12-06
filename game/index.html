@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEXICON REEF — harvest words before the tide takes them</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="sea" aria-hidden="true">
+  <span class="bubble b1"></span><span class="bubble b2"></span>
+  <span class="bubble b3"></span><span class="bubble b4"></span>
+  <span class="bubble b5"></span><span class="bubble b6"></span>
+</div>
+
+<header class="masthead">
+  <h1>LEXICON&nbsp;REEF</h1>
+  <p class="tagline">Harvest words from the reef before the tide takes them.</p>
+</header>
+
+<main class="layout">
+  <section class="board-card" aria-label="The reef">
+    <div class="board-top">
+      <div class="meter-block">
+        <span class="meter-label">Time</span>
+        <div class="meter"><div id="time-fill" class="meter-fill time"></div></div>
+        <span id="time-text" class="meter-text">1:30</span>
+      </div>
+      <div class="meter-block">
+        <span class="meter-label">Next tide</span>
+        <div class="meter"><div id="tide-fill" class="meter-fill tide"></div></div>
+        <span id="tide-text" class="meter-text">12s</span>
+      </div>
+    </div>
+
+    <div id="grid" class="grid" role="group" aria-label="Letter tiles"></div>
+    <p class="deep-note">The bottom row is sinking: letters harvested from it pay a <strong>salvage bonus</strong> before the tide sweeps them away.</p>
+
+    <div class="word-bar">
+      <div id="current-word" class="current-word" aria-live="polite">
+        <span class="placeholder">Click letters to spell a word</span>
+      </div>
+      <div id="word-worth" class="word-worth"></div>
+    </div>
+    <p id="feedback" class="feedback" aria-live="polite"></p>
+
+    <div class="controls">
+      <button id="submit-btn" class="btn primary" type="button">Harvest word</button>
+      <button id="undo-btn" class="btn" type="button">Undo</button>
+      <button id="clear-btn" class="btn" type="button">Clear</button>
+    </div>
+    <p class="keys-note">Keyboard: type letters to pick tiles, <kbd>Enter</kbd> harvests, <kbd>Backspace</kbd> undoes, <kbd>Esc</kbd> clears.</p>
+
+    <div id="title-overlay" class="overlay">
+      <div class="overlay-card">
+        <h2>LEXICON REEF</h2>
+        <p class="overlay-sub">Ninety seconds. One reef of letters.<br>One tide that never waits.</p>
+        <button id="start-btn" class="btn primary big" type="button">Dive in</button>
+        <p class="overlay-note">How to play is on the panel beside the reef — it stays there all round.</p>
+      </div>
+    </div>
+
+    <div id="end-overlay" class="overlay hidden">
+      <div class="overlay-card">
+        <h2 id="end-title">The tide has turned</h2>
+        <p class="end-score"><span id="end-score">0</span> points</p>
+        <p id="end-rank" class="end-rank"></p>
+        <p id="end-best" class="end-best"></p>
+        <p id="end-words" class="end-words"></p>
+        <button id="again-btn" class="btn primary big" type="button">Dive again</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="panel score-panel" aria-label="Score">
+      <div class="score-row">
+        <div class="stat"><span class="stat-label">Score</span><span id="score" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label">Words</span><span id="word-count" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label">Best word</span><span id="best-word" class="stat-value small">—</span></div>
+      </div>
+      <h3>Harvested</h3>
+      <ul id="found-list" class="found-list">
+        <li class="found-empty">No words yet. The reef is full of them.</li>
+      </ul>
+    </section>
+
+    <section class="panel howto" aria-label="How to play">
+      <h3>How to play</h3>
+      <ol>
+        <li><strong>Spell:</strong> click letter tiles in order to build a word of 3+ letters. Tiles can come from anywhere on the reef.</li>
+        <li><strong>Harvest:</strong> press <em>Harvest word</em> (or Enter). Real English words score by <strong>length + letter rarity</strong> — rare letters like Q, Z, J and X are worth the most.</li>
+        <li><strong>The twist — the tide:</strong> every 12 seconds the tide sweeps the <strong>bottom row</strong> away and a fresh row drifts in at the top. Used tiles sink at once, and the reef refills.</li>
+        <li><strong>Salvage:</strong> letters taken from the sinking bottom row earn a <strong>+15 salvage bonus</strong> each. Grab them before they go.</li>
+        <li><strong>Streaks:</strong> harvest again within 6 seconds and your streak grows — each link pays <strong>+10%</strong>, up to double. Speed is worth points.</li>
+        <li><strong>The clock:</strong> one round lasts <strong>90 seconds</strong>. Each word can be harvested only once per round.</li>
+      </ol>
+      <p class="howto-foot">Watch the word bar: it turns <span class="swatch good"></span> green when your letters make a real word, and shows exactly what the word will pay.</p>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot">LEXICON REEF — a 90-second word harvest. No install, no network: just you, the reef, and the tide.</footer>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
